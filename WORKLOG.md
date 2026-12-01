@@ -9,3 +9,15 @@
 - **Problems hit:** The audit helper timed out reading Git metadata on the OneDrive path, then refused a clone because tracked `node_modules` contains symlinks. `git rm --cached` and `git status` also hung; `git update-index --force-remove` worked.
 - **Learned:** `.gitignore` does not affect files Git already tracks; on slow filesystems `update-index --force-remove` untracks without stat-ing every file.
 - **Next:** Review audit results; merge the branch; consider pinning `requirements.txt` with hashes.
+
+### 2026-12-01 — Fix security audit items
+- **Goal:** Fix the issues raised by the `/cso` static audit.
+- **What changed:**
+  - Grafana anonymous role is now Viewer and its port is loopback-only in the dev and fast compose files.
+  - `requirements.txt` pinned to versions that resolve on Python 3.9.
+  - Workflow templates: removed the pull-request trigger from `deploy.yml`; pinned two `@master` actions to commit SHAs.
+  - `readmes.md` sample reads the database URL from `DATABASE_URL`.
+- **Decisions & trade-offs:** Backend authentication was not added; the services are stubs and it needs a design decision. Pins have no hashes.
+- **Problems hit:** The resolver picks bcrypt 5, which passlib 1.7.4 cannot use; pinned bcrypt 4.0.1.
+- **Learned:** `pip install --dry-run --python-version 3.9 --report` resolves pins for another Python without installing.
+- **Next:** Design real auth before handlers touch data; build the images to confirm the pins; rerun `/cso`.

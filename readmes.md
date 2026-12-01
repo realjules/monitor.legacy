@@ -2189,6 +2189,7 @@ import json
 import numpy as np
 import pandas as pd
 from typing import Dict, Any, List, Optional
+import os
 from sqlalchemy import create_engine, Column, String, Float, JSON, DateTime
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
@@ -2209,7 +2210,7 @@ class Prediction(Base):
     metadata = Column(JSON)
 
 class EvaluationStore:
-    def __init__(self, db_url="postgresql://user:password@localhost/monitormed"):
+    def __init__(self, db_url=os.environ["DATABASE_URL"]):
         self.engine = create_engine(db_url)
         Base.metadata.create_all(self.engine)
         self.Session = sessionmaker(bind=self.engine)
