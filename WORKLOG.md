@@ -51,3 +51,14 @@
 - **Problems hit:** The alerts only appeared after the versions were pinned, because unpinned entries cannot be matched to advisories.
 - **Learned:** Check a pin against an advisory database at the time of pinning.
 - **Next:** React Router 7 upgrade; move the images off Python 3.9, which is end of life.
+
+### 2026-12-02 — React Router 7; zero known advisories
+- **Goal:** Close the last Dependabot alerts on the legacy project.
+- **What changed:**
+  - `react-router-dom` 6 to 7.18.7 in `services/frontend`, with a regenerated lockfile; `npm audit` reports 0.
+  - Frontend Dockerfile moved to Node 20, which React Router 7 requires.
+  - Added `.github/dependabot.yml`: one grouped update PR per month for npm and pip.
+- **Decisions & trade-offs:** No source changes were needed; the app only uses router APIs that are unchanged in v7.
+- **Problems hit:** `tsc` reports 45 type errors, identical before and after the upgrade (MUI styled props, missing Node types); the Vite build passes.
+- **Learned:** React Router 7 still ships `react-router-dom`, so v6 imports keep working.
+- **Next:** Fix the existing type errors; move the Python images off 3.9.
