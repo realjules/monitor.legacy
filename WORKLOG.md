@@ -42,3 +42,12 @@
 - **Problems hit:** None.
 - **Learned:** GitHub lists contributors from commit authors and `Co-Authored-By` lines on the default branch.
 - **Next:** Re-clone any other copies of this repository; old hashes no longer exist.
+
+### 2026-12-02 — Drop unused Python dependencies
+- **Goal:** Clear the Dependabot alerts raised on `requirements.txt`.
+- **What changed:**
+  - Removed `aiohttp`, `python-multipart`, `python-jose`, `passlib`, `bcrypt`, `requests` and `python-dotenv`; no code in this repository imports them.
+- **Decisions & trade-offs:** Removing beats upgrading: fixed releases need a newer Python than the 3.9 images, and `python-jose` has no fixed release.
+- **Problems hit:** The alerts only appeared after the versions were pinned, because unpinned entries cannot be matched to advisories.
+- **Learned:** Check a pin against an advisory database at the time of pinning.
+- **Next:** React Router 7 upgrade; move the images off Python 3.9, which is end of life.
