@@ -21,3 +21,14 @@
 - **Problems hit:** The resolver picks bcrypt 5, which passlib 1.7.4 cannot use; pinned bcrypt 4.0.1.
 - **Learned:** `pip install --dry-run --python-version 3.9 --report` resolves pins for another Python without installing.
 - **Next:** Design real auth before handlers touch data; build the images to confirm the pins; rerun `/cso`.
+
+### 2026-12-02 — Separate legacy from the current app
+- **Goal:** Keep the legacy project in its own repository, apart from the current app.
+- **What changed:**
+  - This branch is the legacy project only: local legacy `main` plus what `monitor.legacy` on GitHub already had.
+  - `services/frontend/package-lock.json` updated to patched versions (23 known issues down to 2).
+  - Dropped three committed `.pyc` files and ignored `__pycache__`.
+- **Decisions & trade-offs:** The earlier unification into the current app's repository was undone; it mixed two incompatible stacks.
+- **Problems hit:** This folder's remote pointed at the current app's repository, not the legacy one.
+- **Learned:** Check `git remote -v` against the folder's purpose before merging across histories.
+- **Next:** Push to `monitor.legacy`; React Router 7 upgrade for the last two advisories.
