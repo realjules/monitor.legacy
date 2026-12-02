@@ -32,3 +32,13 @@
 - **Problems hit:** This folder's remote pointed at the current app's repository, not the legacy one.
 - **Learned:** Check `git remote -v` against the folder's purpose before merging across histories.
 - **Next:** Push to `monitor.legacy`; React Router 7 upgrade for the last two advisories.
+
+### 2026-12-02 — Single-author history
+- **Goal:** Show one contributor on GitHub.
+- **What changed:**
+  - Rewrote `main` so every commit has the owner as author and committer.
+  - Removed co-author lines from commit messages.
+- **Decisions & trade-offs:** Full rewrite chosen over leaving history alone; all commit hashes changed and a force push was needed. File contents are identical.
+- **Problems hit:** None.
+- **Learned:** GitHub lists contributors from commit authors and `Co-Authored-By` lines on the default branch.
+- **Next:** Re-clone any other copies of this repository; old hashes no longer exist.
