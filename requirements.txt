@@ -1,11 +1,11 @@
 # Core dependencies
-fastapi==0.165.0
-uvicorn==0.55.0
-prometheus-fastapi-instrumentator==8.1.0
+fastapi==0.170.4
+uvicorn==0.58.0
+prometheus-fastapi-instrumentator==8.1.1
 pydantic==2.14.4
 
 # Database
-sqlalchemy==2.1.9
+sqlalchemy==2.1.10
 alembic==1.20.1
 psycopg2-binary==2.9.13
 
